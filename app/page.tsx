@@ -11,6 +11,8 @@ import {
   CheckCircle2,
   ExternalLink,
   Send,
+  Menu,
+  X,
 } from "lucide-react";
 
 interface Project {
@@ -38,8 +40,33 @@ const projects: Project[] = [
   },
 ];
 
+const steps = [
+  {
+    number: "01",
+    title: "Definición y alcance",
+    time: "1–2 días",
+    description:
+      "Revisamos tu idea, diagrama o lista de componentes para acordar requerimientos, dimensiones y presupuesto cerrado antes de empezar.",
+  },
+  {
+    number: "02",
+    title: "Esquemático y diseño de PCB",
+    time: "3–7 días",
+    description:
+      "Desarrollo en KiCad con validación ERC/DRC, envío de avances en PDF/3D para tu revisión y ajustes incluidos.",
+  },
+  {
+    number: "03",
+    title: "Entrega lista para fábrica",
+    time: "1 día",
+    description:
+      "Te entrego el paquete final (Gerbers, Drill, BOM en CSV, STEP y archivos fuente) listo para subir a JLCPCB o PCBWay.",
+  },
+];
+
 export default function Home() {
   const [formStatus, setFormStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -61,9 +88,13 @@ export default function Home() {
               Javier<span className="text-emerald-400">.Eberle</span>
             </span>
           </a>
+
           <nav className="hidden gap-8 text-sm font-medium text-slate-400 md:flex">
             <a href="#servicios" className="transition hover:text-white">
               Servicios
+            </a>
+            <a href="#proceso" className="transition hover:text-white">
+              Cómo trabajo
             </a>
             <a href="#portafolio" className="transition hover:text-white">
               Portafolio
@@ -72,18 +103,73 @@ export default function Home() {
               Contacto
             </a>
           </nav>
-          <a
-            href="#contacto"
-            className="rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400"
-          >
-            Cotizar proyecto
-          </a>
+
+          <div className="flex items-center gap-3">
+            <a
+              href="#contacto"
+              className="hidden rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 sm:inline-flex"
+            >
+              Cotizar proyecto
+            </a>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+              aria-expanded={mobileMenuOpen}
+              className="inline-flex items-center justify-center rounded-lg border border-slate-800 p-2 text-slate-300 transition hover:border-slate-700 hover:text-white md:hidden"
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
+
+        {/* Menú desplegable en celular */}
+        {mobileMenuOpen && (
+          <nav className="border-t border-slate-800 bg-slate-950 px-6 py-4 md:hidden">
+            <div className="flex flex-col space-y-3 text-sm font-medium text-slate-300">
+              <a
+                href="#servicios"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1 transition hover:text-white"
+              >
+                Servicios
+              </a>
+              <a
+                href="#proceso"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1 transition hover:text-white"
+              >
+                Cómo trabajo
+              </a>
+              <a
+                href="#portafolio"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1 transition hover:text-white"
+              >
+                Portafolio
+              </a>
+              <a
+                href="#contacto"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-1 transition hover:text-white"
+              >
+                Contacto
+              </a>
+              <a
+                href="#contacto"
+                onClick={() => setMobileMenuOpen(false)}
+                className="mt-2 inline-flex justify-center rounded-lg bg-emerald-500 px-4 py-2.5 font-semibold text-slate-950 transition hover:bg-emerald-400"
+              >
+                Cotizar proyecto
+              </a>
+            </div>
+          </nav>
+        )}
       </header>
 
       <main>
         {/* Hero */}
-        <section className="mx-auto max-w-6xl px-6 py-24 md:py-32">
+        <section className="mx-auto max-w-6xl px-6 py-20 md:py-32">
           <div className="max-w-3xl">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
@@ -126,7 +212,6 @@ export default function Home() {
             </div>
 
             <div className="grid gap-6 md:grid-cols-3">
-              {/* Servicio 1 */}
               <div className="rounded-2xl border border-slate-800 bg-slate-950 p-7 transition hover:border-emerald-500/40">
                 <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400">
                   <Layers className="h-6 w-6" />
@@ -149,7 +234,6 @@ export default function Home() {
                 </ul>
               </div>
 
-              {/* Servicio 2 */}
               <div className="rounded-2xl border border-slate-800 bg-slate-950 p-7 transition hover:border-emerald-500/40">
                 <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400">
                   <Cpu className="h-6 w-6" />
@@ -172,7 +256,6 @@ export default function Home() {
                 </ul>
               </div>
 
-              {/* Servicio 3 */}
               <div className="rounded-2xl border border-slate-800 bg-slate-950 p-7 transition hover:border-emerald-500/40">
                 <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400">
                   <Terminal className="h-6 w-6" />
@@ -198,8 +281,54 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Cómo trabajo + Sobre mí */}
+        <section id="proceso" className="border-t border-slate-800/80 py-24">
+          <div className="mx-auto max-w-6xl px-6">
+            <div className="mb-14 max-w-2xl">
+              <h2 className="text-3xl font-bold tracking-tight text-white">Cómo trabajo</h2>
+              <p className="mt-3 text-slate-400">
+                Un proceso simple, transparente y con plazos estimados para proyectos de 2 a 4 capas.
+              </p>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              {steps.map((step) => (
+                <div
+                  key={step.number}
+                  className="rounded-2xl border border-slate-800 bg-slate-900/40 p-7"
+                >
+                  <div className="mb-4 flex items-center justify-between">
+                    <span className="font-mono text-2xl font-bold text-emerald-400">
+                      {step.number}
+                    </span>
+                    <span className="rounded-full border border-slate-700 bg-slate-950 px-3 py-1 font-mono text-xs text-slate-300">
+                      {step.time}
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-semibold text-white">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                    {step.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-12 rounded-2xl border border-slate-800 bg-slate-900/30 p-7 md:p-9">
+              <h3 className="text-xl font-semibold text-white">Sobre mí</h3>
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300 md:text-base">
+                Soy Javier Eberle, diseñador de hardware y PCBs freelance especializado en
+                KiCad. Trabajo de forma remota con emprendedores, desarrolladores y equipos
+                que necesitan pasar de un circuito o prototipo a archivos de fabricación
+                limpios, prolijos y verificados. Priorizo la comunicación directa, los
+                esquemáticos legibles y las reglas claras de manufactura para evitar sorpresas
+                al momento de fabricar.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Portafolio */}
-        <section id="portafolio" className="border-t border-slate-800/80 py-24">
+        <section id="portafolio" className="border-t border-slate-800/80 bg-slate-900/40 py-24">
           <div className="mx-auto max-w-6xl px-6">
             <div className="mb-14 max-w-2xl">
               <h2 className="text-3xl font-bold tracking-tight text-white">Portafolio</h2>
@@ -212,7 +341,7 @@ export default function Home() {
               {projects.map((project) => (
                 <article
                   key={project.slug}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/50 p-7"
+                  className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-950 p-7"
                 >
                   <div>
                     <div className="mb-4 flex items-center justify-between gap-4">
@@ -238,7 +367,7 @@ export default function Home() {
                       {project.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1 font-mono text-xs text-slate-300"
+                          className="rounded-md border border-slate-700 bg-slate-900 px-2.5 py-1 font-mono text-xs text-slate-300"
                         >
                           {tag}
                         </span>
@@ -266,7 +395,7 @@ export default function Home() {
         </section>
 
         {/* Contacto */}
-        <section id="contacto" className="border-t border-slate-800/80 bg-slate-900/40 py-24">
+        <section id="contacto" className="border-t border-slate-800/80 py-24">
           <div className="mx-auto grid max-w-6xl gap-12 px-6 md:grid-cols-2">
             <div>
               <h2 className="text-3xl font-bold tracking-tight text-white">
@@ -308,35 +437,52 @@ export default function Home() {
 
             <form
               onSubmit={handleSubmit}
-              className="space-y-4 rounded-2xl border border-slate-800 bg-slate-950 p-7"
+              className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/40 p-7"
             >
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-slate-300">
+                <label
+                  htmlFor="nombre"
+                  className="mb-1.5 block text-sm font-medium text-slate-300"
+                >
                   Nombre
                 </label>
                 <input
+                  id="nombre"
+                  name="nombre"
                   required
                   type="text"
                   placeholder="Tu nombre"
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm text-white outline-none focus:border-emerald-500"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white outline-none focus:border-emerald-500"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-slate-300">
+                <label
+                  htmlFor="email"
+                  className="mb-1.5 block text-sm font-medium text-slate-300"
+                >
                   Email
                 </label>
                 <input
+                  id="email"
+                  name="email"
                   required
                   type="email"
                   placeholder="nombre@empresa.com"
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm text-white outline-none focus:border-emerald-500"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white outline-none focus:border-emerald-500"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-slate-300">
+                <label
+                  htmlFor="servicio"
+                  className="mb-1.5 block text-sm font-medium text-slate-300"
+                >
                   Servicio de interés
                 </label>
-                <select className="w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm text-white outline-none focus:border-emerald-500">
+                <select
+                  id="servicio"
+                  name="servicio"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white outline-none focus:border-emerald-500"
+                >
                   <option>Prototipo a PCB lista para fabricar</option>
                   <option>Creación de librerías KiCad</option>
                   <option>PCB + Firmware Bring-up</option>
@@ -344,14 +490,19 @@ export default function Home() {
                 </select>
               </div>
               <div>
-                <label className="mb-1.5 block text-sm font-medium text-slate-300">
+                <label
+                  htmlFor="detalles"
+                  className="mb-1.5 block text-sm font-medium text-slate-300"
+                >
                   Detalles del proyecto
                 </label>
                 <textarea
+                  id="detalles"
+                  name="detalles"
                   required
                   rows={4}
                   placeholder="Describe brevemente qué hace tu placa o qué necesitas..."
-                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm text-white outline-none focus:border-emerald-500"
+                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white outline-none focus:border-emerald-500"
                 />
               </div>
 
