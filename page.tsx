@@ -36,16 +36,6 @@ const projects: Project[] = [
       "Placa de control diseñada desde cero: captura esquemática, librería de huellas personalizada, ruteo con reglas de fabricación para JLCPCB, DRC limpio y preparación para firmware bring-up.",
     githubUrl: "https://github.com/javiereberle3/esp32-rs485-node",
   },
-  {
-    slug: "kicad-custom-libs",
-    title: "Librerías KiCad a Medida",
-    subtitle: "Símbolos esquemáticos, huellas SMD/THT y modelos 3D",
-    status: "Probada en banco",
-    layers: "Símbolos + Footprints",
-    tags: ["Symbol Editor", "Footprint Editor", "STEP / GLB"],
-    summary:
-      "Colección de componentes creados bajo estándares de fabricación, verificando pads, courtyard, serigrafía y alineación de modelos 3D para evitar errores de montaje.",
-  },
 ];
 
 export default function Home() {
@@ -214,11 +204,11 @@ export default function Home() {
             <div className="mb-14 max-w-2xl">
               <h2 className="text-3xl font-bold tracking-tight text-white">Portafolio</h2>
               <p className="mt-3 text-slate-400">
-                Proyectos reales de diseño electrónico y librerías en KiCad.
+                Proyectos reales de diseño electrónico en KiCad.
               </p>
             </div>
 
-            <div className="grid gap-8 md:grid-cols-2">
+            <div className="grid gap-8 md:max-w-2xl">
               {projects.map((project) => (
                 <article
                   key={project.slug}
@@ -289,11 +279,11 @@ export default function Home() {
               </p>
               <div className="mt-8 space-y-4 text-sm text-slate-300">
                 <a
-                  href="mailto:contacto@javiereberle.com"
+                  href="mailto:javiereberle3@gmail.com"
                   className="flex items-center gap-3 transition hover:text-emerald-400"
                 >
                   <Mail className="h-5 w-5 text-emerald-400" />
-                  contacto@javiereberle.com
+                  javiereberle3@gmail.com
                 </a>
                 <a
                   href="https://github.com/javiereberle3"
@@ -305,13 +295,13 @@ export default function Home() {
                   github.com/javiereberle3
                 </a>
                 <a
-                  href="https://linkedin.com/in/javiereberle"
+                  href="https://www.linkedin.com/in/javier-eberle"
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-3 transition hover:text-emerald-400"
                 >
                   <Globe className="h-5 w-5 text-emerald-400" />
-                  linkedin.com/in/javiereberle
+                  linkedin.com/in/javier-eberle
                 </a>
               </div>
             </div>
@@ -372,4 +362,23 @@ export default function Home() {
               >
                 {formStatus === "sent" ? (
                   <>Mensaje enviado (simulación) ✓</>
-                ) : formStatus === "sending
+                ) : formStatus === "sending" ? (
+                  <>Enviando...</>
+                ) : (
+                  <>
+                    Enviar consulta <Send className="h-4 w-4" />
+                  </>
+                )}
+              </button>
+            </form>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500">
+        © 2026 Javier Eberle · Diseño electrónico con KiCad.
+      </footer>
+    </div>
+  );
+}
