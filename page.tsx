@@ -34,7 +34,7 @@ const projects: Project[] = [
     tags: ["KiCad 10", "ESP32", "RS-485", "JLCPCB"],
     summary:
       "Placa de control diseñada desde cero: captura esquemática, librería de huellas personalizada, ruteo con reglas de fabricación para JLCPCB, DRC limpio y preparación para firmware bring-up.",
-    githubUrl: "https://github.com/tu-usuario/esp32-rs485-node",
+    githubUrl: "https://github.com/javiereberle3/esp32-rs485-node",
   },
   {
     slug: "kicad-custom-libs",
@@ -68,7 +68,7 @@ export default function Home() {
           <a href="#" className="flex items-center gap-2 font-mono text-lg font-bold tracking-tight">
             <Cpu className="h-5 w-5 text-emerald-400" />
             <span>
-              PCB<span className="text-emerald-400">.Lab</span>
+              Javier<span className="text-emerald-400">.Eberle</span>
             </span>
           </a>
           <nav className="hidden gap-8 text-sm font-medium text-slate-400 md:flex">
@@ -97,7 +97,7 @@ export default function Home() {
           <div className="max-w-3xl">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
-              Diseño de Hardware · IoT &amp; Control
+              Javier Eberle · Diseño de Hardware &amp; PCB
             </div>
             <h1 className="text-4xl font-bold tracking-tight text-white sm:text-6xl">
               De tu idea o prototipo a una{" "}
@@ -289,29 +289,29 @@ export default function Home() {
               </p>
               <div className="mt-8 space-y-4 text-sm text-slate-300">
                 <a
-                  href="mailto:tu-correo@ejemplo.com"
+                  href="mailto:contacto@javiereberle.com"
                   className="flex items-center gap-3 transition hover:text-emerald-400"
                 >
                   <Mail className="h-5 w-5 text-emerald-400" />
-                  tu-correo@ejemplo.com
+                  contacto@javiereberle.com
                 </a>
                 <a
-                  href="https://github.com/tu-usuario"
+                  href="https://github.com/javiereberle3"
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-3 transition hover:text-emerald-400"
                 >
                   <Globe className="h-5 w-5 text-emerald-400" />
-                  github.com/tu-usuario
+                  github.com/javiereberle3
                 </a>
                 <a
-                  href="https://linkedin.com/in/tu-usuario"
+                  href="https://linkedin.com/in/javiereberle"
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-3 transition hover:text-emerald-400"
                 >
                   <Globe className="h-5 w-5 text-emerald-400" />
-                  linkedin.com/in/tu-usuario
+                  linkedin.com/in/javiereberle
                 </a>
               </div>
             </div>
@@ -372,23 +372,4 @@ export default function Home() {
               >
                 {formStatus === "sent" ? (
                   <>Mensaje enviado (simulación) ✓</>
-                ) : formStatus === "sending" ? (
-                  <>Enviando...</>
-                ) : (
-                  <>
-                    Enviar consulta <Send className="h-4 w-4" />
-                  </>
-                )}
-              </button>
-            </form>
-          </div>
-        </section>
-      </main>
-
-      {/* Footer */}
-      <footer className="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} PCB.Lab · Diseño electrónico con KiCad.
-      </footer>
-    </div>
-  );
-}
+                ) : formStatus === "sending
