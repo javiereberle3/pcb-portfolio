@@ -72,9 +72,29 @@ export default function Home() {
     e.preventDefault();
     setFormStatus("sending");
 
-    setTimeout(() => {
-      setFormStatus("sent");
-    }, 800);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    try {
+      const response = await fetch("https://formspree.io/f/xljnpkyb", {
+        method: "POST",
+        body: formData,
+        headers: {
+          Accept: "application/json",
+        },
+      });
+
+      if (response.ok) {
+        setFormStatus("sent");
+        form.reset();
+      } else {
+        setFormStatus("idle");
+        alert("Hubo un problema al enviar el mensaje. Intenta de nuevo.");
+      }
+    } catch {
+      setFormStatus("idle");
+      alert("Error de conexión. Intenta de nuevo.");
+    }
   };
 
   return (
@@ -512,7 +532,7 @@ export default function Home() {
                 className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-500 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-emerald-400 disabled:opacity-60"
               >
                 {formStatus === "sent" ? (
-                  <>Mensaje enviado (simulación) ✓</>
+                  <>Mensaje enviado ✓</>
                 ) : formStatus === "sending" ? (
                   <>Enviando...</>
                 ) : (
